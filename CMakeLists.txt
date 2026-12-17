@@ -16,3 +16,10 @@ add_executable(inventory_app
     src/CliApp.cpp
 )
 target_link_libraries(inventory_app PRIVATE inventory_core)
+
+enable_testing()
+add_executable(inventory_tests
+    tests/test_inventory.cpp
+)
+target_link_libraries(inventory_tests PRIVATE inventory_core)
+add_test(NAME InventoryUnitTests COMMAND inventory_tests)
