@@ -11,5 +11,8 @@ add_library(inventory_core STATIC
 )
 target_include_directories(inventory_core PUBLIC include)
 
-add_executable(inventory_app main.cpp)
+add_executable(inventory_app
+    main.cpp
+    src/CliApp.cpp
+)
 target_link_libraries(inventory_app PRIVATE inventory_core)
